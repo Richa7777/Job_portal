@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import java.net.URL?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.jobportal.controller.JobSeekerController"
+            prefWidth="1024" prefHeight="768">
+
+    <stylesheets>
+        <URL value="@style.css"/>
+    </stylesheets>
+
+    <!-- Top Header -->
+    <top>
+        <HBox spacing="20" style="-fx-background-color: white; -fx-padding: 15 30; -fx-border-color: #cbd5e1; -fx-border-width: 0 0 1 0; -fx-alignment: center-left;">
+            <Label text="Job Seeker Portal" styleClass="title-label" style="-fx-font-size: 20px;" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Label fx:id="seekerNameHeader" text="Welcome, Job Seeker!" styleClass="subtitle-label" style="-fx-font-weight: bold; -fx-text-fill: #334155;" />
+            <Button fx:id="logoutButton" text="Logout" onAction="#handleLogout" styleClass="button, button-danger" style="-fx-padding: 6 15;" />
+        </HBox>
+    </top>
+
+    <!-- Main Content TabPane -->
+    <center>
+        <TabPane side="TOP" tabClosingPolicy="UNAVAILABLE">
+            <tabs>
+                <!-- Browse Jobs Tab -->
+                <Tab text="Browse &amp; Search Jobs">
+                    <VBox spacing="15" style="-fx-padding: 20;">
+                        <!-- Search panel -->
+                        <HBox spacing="10" alignment="CENTER_LEFT" styleClass="card" style="-fx-padding: 15;">
+                            <TextField fx:id="searchTitleField" promptText="Job Title" prefWidth="180" />
+                            <TextField fx:id="searchCompanyField" promptText="Company" prefWidth="180" />
+                            <TextField fx:id="searchLocationField" promptText="Location" prefWidth="150" />
+                            <ComboBox fx:id="searchTypeCombo" promptText="Job Type" prefWidth="150" />
+                            <Button text="Search" onAction="#handleSearchJobs" styleClass="button, button-primary" style="-fx-padding: 8 20;" />
+                            <Button text="Clear" onAction="#handleClearSearch" styleClass="button, button-secondary" style="-fx-padding: 8 20;" />
+                        </HBox>
+                        
+                        <SplitPane dividerPositions="0.6" VBox.vgrow="ALWAYS" style="-fx-background-color: transparent; -fx-border-color: transparent;">
+                            <!-- Left: Jobs Table -->
+                            <TableView fx:id="jobsTable">
+                                <columns>
+                                    <TableColumn fx:id="jobTitleCol" text="Title" prefWidth="150" />
+                                    <TableColumn fx:id="jobCompanyCol" text="Company" prefWidth="120" />
+                                    <TableColumn fx:id="jobLocationCol" text="Location" prefWidth="100" />
+                                    <TableColumn fx:id="jobTypeCol" text="Job Type" prefWidth="90" />
+                                    <TableColumn fx:id="jobSalaryCol" text="Salary" prefWidth="100" />
+                                </columns>
+                            </TableView>
+
+                            <!-- Right: Job Details Card -->
+                            <ScrollPane fitToWidth="true" styleClass="card" style="-fx-padding: 15;">
+                                <VBox spacing="15">
+                                    <Label text="Job Details" styleClass="header-label" style="-fx-font-size: 16px; -fx-text-fill: #4f46e5;" />
+                                    <Separator />
+                                    <VBox spacing="3">
+                                        <Label fx:id="detailTitleLabel" text="Select a job to view details" styleClass="header-label" style="-fx-font-size: 18px;" wrapText="true" />
+                                        <Label fx:id="detailCompanyLabel" text="" styleClass="subtitle-label" style="-fx-font-weight: bold;" />
+                                    </VBox>
+                                    <GridPane hgap="10" vgap="8">
+                                        <columnConstraints>
+                                            <ColumnConstraints prefWidth="100" />
+                                            <ColumnConstraints hgrow="ALWAYS" />
+                                        </columnConstraints>
+                                        <rowConstraints>
+                                            <RowConstraints />
+                                            <RowConstraints />
+                                            <RowConstraints />
+                                            <RowConstraints />
+                                            <RowConstraints />
+                                        </rowConstraints>
+                                        <Label text="Location:" styleClass="field-label" GridPane.rowIndex="0" GridPane.columnIndex="0" />
+                                        <Label fx:id="detailLocationLabel" text="" GridPane.rowIndex="0" GridPane.columnIndex="1" wrapText="true" />
+                                        
+                                        <Label text="Salary:" styleClass="field-label" GridPane.rowIndex="1" GridPane.columnIndex="0" />
+                                        <Label fx:id="detailSalaryLabel" text="" GridPane.rowIndex="1" GridPane.columnIndex="1" />
+                                        
+                                        <Label text="Job Type:" styleClass="field-label" GridPane.rowIndex="2" GridPane.columnIndex="0" />
+                                        <Label fx:id="detailTypeLabel" text="" GridPane.rowIndex="2" GridPane.columnIndex="1" />
+                                        
+                                        <Label text="Experience:" styleClass="field-label" GridPane.rowIndex="3" GridPane.columnIndex="0" />
+                                        <Label fx:id="detailExpLabel" text="" GridPane.rowIndex="3" GridPane.columnIndex="1" />
+                                        
+                                        <Label text="Deadline:" styleClass="field-label" GridPane.rowIndex="4" GridPane.columnIndex="0" />
+                                        <Label fx:id="detailDeadlineLabel" text="" GridPane.rowIndex="4" GridPane.columnIndex="1" />
+                                    </GridPane>
+                                    <Separator />
+                                    <VBox spacing="5">
+                                        <Label text="Job Description:" styleClass="field-label" />
+                                        <Label fx:id="detailDescLabel" text="" wrapText="true" style="-fx-text-fill: #334155; -fx-font-size: 13px;" />
+                                    </VBox>
+                                    <VBox spacing="5">
+                                        <Label text="Requirements:" styleClass="field-label" />
+                                        <Label fx:id="detailReqLabel" text="" wrapText="true" style="-fx-text-fill: #334155; -fx-font-size: 13px;" />
+                                    </VBox>
+                                    <Separator />
+                                    <Button fx:id="applyButton" text="Apply for this Job" onAction="#handleApplyJob" styleClass="button, button-primary" prefWidth="250" />
+                                </VBox>
+                            </ScrollPane>
+                        </SplitPane>
+                    </VBox>
+                </Tab>
+
+                <!-- My Applications Tab -->
+                <Tab text="My Applications">
+                    <VBox spacing="15" style="-fx-padding: 20;">
+                        <Label text="Your Application History" styleClass="header-label" />
+                        <TableView fx:id="applicationsTable" VBox.vgrow="ALWAYS">
+                            <columns>
+                                <TableColumn fx:id="appIdCol" text="App ID" prefWidth="80" />
+                                <TableColumn fx:id="appJobCol" text="Job Title" prefWidth="200" />
+                                <TableColumn fx:id="appCompanyCol" text="Company" prefWidth="180" />
+                                <TableColumn fx:id="appDateCol" text="Applied Date" prefWidth="140" />
+                                <TableColumn fx:id="appStatusCol" text="Status" prefWidth="120" />
+                                <TableColumn fx:id="appResumeCol" text="Applied Resume" prefWidth="220" />
+                            </columns>
+                        </TableView>
+                    </VBox>
+                </Tab>
+
+                <!-- Profile Tab -->
+                <Tab text="My Profile">
+                    <ScrollPane fitToWidth="true" style="-fx-padding: 20;">
+                        <VBox spacing="20">
+                            <!-- Personal Info Card -->
+                            <VBox styleClass="card" spacing="15">
+                                <Label text="Personal Information" styleClass="header-label" />
+                                <Separator />
+                                <GridPane hgap="20" vgap="15">
+                                    <columnConstraints>
+                                        <ColumnConstraints prefWidth="150" />
+                                        <ColumnConstraints prefWidth="300" />
+                                        <ColumnConstraints prefWidth="150" />
+                                        <ColumnConstraints prefWidth="300" />
+                                    </columnConstraints>
+                                    
+                                    <Label text="Full Name *" styleClass="field-label" GridPane.rowIndex="0" GridPane.columnIndex="0" />
+                                    <TextField fx:id="profileNameField" GridPane.rowIndex="0" GridPane.columnIndex="1" />
+                                    
+                                    <Label text="Email Address *" styleClass="field-label" GridPane.rowIndex="0" GridPane.columnIndex="2" />
+                                    <TextField fx:id="profileEmailField" GridPane.rowIndex="0" GridPane.columnIndex="3" />
+                                    
+                                    <Label text="Phone Number *" styleClass="field-label" GridPane.rowIndex="1" GridPane.columnIndex="0" />
+                                    <TextField fx:id="profilePhoneField" GridPane.rowIndex="1" GridPane.columnIndex="1" />
+                                    
+                                    <Label text="Address" styleClass="field-label" GridPane.rowIndex="1" GridPane.columnIndex="2" />
+                                    <TextField fx:id="profileAddressField" GridPane.rowIndex="1" GridPane.columnIndex="3" />
+                                </GridPane>
+                            </VBox>
+
+                            <!-- Resume & Career Details Card -->
+                            <VBox styleClass="card" spacing="15">
+                                <Label text="Resume &amp; Career Details" styleClass="header-label" />
+                                <Separator />
+                                <VBox spacing="10">
+                                    <Label text="Education" styleClass="field-label" />
+                                    <TextArea fx:id="profileEducationArea" prefHeight="80" promptText="Your degrees / academic history..." wrapText="true" />
+                                    
+                                    <Label text="Skills (comma-separated)" styleClass="field-label" />
+                                    <TextArea fx:id="profileSkillsArea" prefHeight="80" promptText="e.g. Java, SQL, JavaFX, Git" wrapText="true" />
+                                    
+                                    <Label text="Experience Details" styleClass="field-label" />
+                                    <TextArea fx:id="profileExpArea" prefHeight="80" promptText="Your previous jobs / internships..." wrapText="true" />
+                                </VBox>
+                                
+                                <HBox spacing="15" alignment="CENTER_LEFT" style="-fx-padding: 10 0 0 0;">
+                                    <Label text="Resume File Path:" styleClass="field-label" />
+                                    <Label fx:id="resumePathLabel" text="No resume uploaded" styleClass="subtitle-label" style="-fx-text-fill: #059669; -fx-font-weight: bold;" />
+                                    <Region HBox.hgrow="ALWAYS" />
+                                    <Button text="Upload Resume File" onAction="#handleUploadResume" styleClass="button, button-secondary" />
+                                </HBox>
+                                <Separator style="-fx-padding: 10 0;" />
+                                <HBox alignment="CENTER_RIGHT">
+                                    <Button text="Save Profile Changes" onAction="#handleSaveProfile" styleClass="button, button-primary" prefWidth="220" />
+                                </HBox>
+                            </VBox>
+
+                            <!-- Change Password Card -->
+                            <VBox styleClass="card" spacing="15">
+                                <Label text="Change Password" styleClass="header-label" />
+                                <Separator />
+                                <GridPane hgap="20" vgap="15">
+                                    <columnConstraints>
+                                        <ColumnConstraints prefWidth="150" />
+                                        <ColumnConstraints prefWidth="300" />
+                                    </columnConstraints>
+                                    
+                                    <Label text="Current Password" styleClass="field-label" GridPane.rowIndex="0" GridPane.columnIndex="0" />
+                                    <PasswordField fx:id="oldPasswordField" GridPane.rowIndex="0" GridPane.columnIndex="1" />
+                                    
+                                    <Label text="New Password" styleClass="field-label" GridPane.rowIndex="1" GridPane.columnIndex="0" />
+                                    <PasswordField fx:id="newPasswordField" GridPane.rowIndex="1" GridPane.columnIndex="1" />
+                                    
+                                    <Label text="Confirm New Password" styleClass="field-label" GridPane.rowIndex="2" GridPane.columnIndex="0" />
+                                    <PasswordField fx:id="confirmPasswordField" GridPane.rowIndex="2" GridPane.columnIndex="1" />
+                                </GridPane>
+                                <HBox alignment="CENTER_RIGHT" style="-fx-padding: 10 0 0 0;">
+                                    <Button text="Update Password" onAction="#handleChangePassword" styleClass="button, button-danger" prefWidth="220" />
+                                </HBox>
+                            </VBox>
+                        </VBox>
+                    </ScrollPane>
+                </Tab>
+            </tabs>
+        </TabPane>
+    </center>
+</BorderPane>

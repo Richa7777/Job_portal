@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import java.net.URL?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.jobportal.controller.AdminController"
+            prefWidth="1024" prefHeight="768">
+
+    <stylesheets>
+        <URL value="@style.css"/>
+    </stylesheets>
+
+    <!-- Top Header -->
+    <top>
+        <HBox spacing="20" style="-fx-background-color: white; -fx-padding: 15 30; -fx-border-color: #cbd5e1; -fx-border-width: 0 0 1 0; -fx-alignment: center-left;">
+            <Label text="Job Portal Admin Console" styleClass="title-label" style="-fx-font-size: 20px;" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Label fx:id="adminNameLabel" text="Welcome, Admin!" styleClass="subtitle-label" style="-fx-font-weight: bold; -fx-text-fill: #334155;" />
+            <Button fx:id="logoutButton" text="Logout" onAction="#handleLogout" styleClass="button, button-danger" style="-fx-padding: 6 15;" />
+        </HBox>
+    </top>
+
+    <!-- Main Content TabPane -->
+    <center>
+        <TabPane side="TOP" tabClosingPolicy="UNAVAILABLE">
+            <tabs>
+                <!-- Users Tab -->
+                <Tab text="User Management">
+                    <VBox spacing="15" style="-fx-padding: 20;">
+                        <HBox spacing="10" alignment="CENTER_LEFT">
+                            <Label text="System Users" styleClass="header-label" />
+                            <Region HBox.hgrow="ALWAYS" />
+                            <Button text="Add User" onAction="#handleAddUser" styleClass="button, button-success" />
+                            <Button text="Edit User" onAction="#handleEditUser" styleClass="button, button-primary" />
+                            <Button text="Delete User" onAction="#handleDeleteUser" styleClass="button, button-danger" />
+                            <Button text="Toggle Status" onAction="#handleToggleUserStatus" styleClass="button, button-secondary" />
+                        </HBox>
+                        <TableView fx:id="usersTable" VBox.vgrow="ALWAYS">
+                            <columns>
+                                <TableColumn fx:id="userIdCol" text="User ID" prefWidth="80" />
+                                <TableColumn fx:id="userNameCol" text="Name" prefWidth="180" />
+                                <TableColumn fx:id="userEmailCol" text="Email" prefWidth="220" />
+                                <TableColumn fx:id="userPhoneCol" text="Phone" prefWidth="150" />
+                                <TableColumn fx:id="userRoleCol" text="Role" prefWidth="120" />
+                                <TableColumn fx:id="userStatusCol" text="Status" prefWidth="120" />
+                            </columns>
+                        </TableView>
+                    </VBox>
+                </Tab>
+
+                <!-- Jobs Tab -->
+                <Tab text="Job Postings">
+                    <VBox spacing="15" style="-fx-padding: 20;">
+                        <HBox spacing="10" alignment="CENTER_LEFT">
+                            <Label text="Job Directory" styleClass="header-label" />
+                            <Region HBox.hgrow="ALWAYS" />
+                            <Button text="Add Job" onAction="#handleAddJob" styleClass="button, button-success" />
+                            <Button text="Edit Job" onAction="#handleEditJob" styleClass="button, button-primary" />
+                            <Button text="Delete Job" onAction="#handleDeleteJob" styleClass="button, button-danger" />
+                        </HBox>
+                        <TableView fx:id="jobsTable" VBox.vgrow="ALWAYS">
+                            <columns>
+                                <TableColumn fx:id="jobIdCol" text="ID" prefWidth="60" />
+                                <TableColumn fx:id="jobTitleCol" text="Title" prefWidth="180" />
+                                <TableColumn fx:id="jobCompanyCol" text="Company" prefWidth="150" />
+                                <TableColumn fx:id="jobLocationCol" text="Location" prefWidth="120" />
+                                <TableColumn fx:id="jobSalaryCol" text="Salary" prefWidth="120" />
+                                <TableColumn fx:id="jobTypeCol" text="Type" prefWidth="100" />
+                                <TableColumn fx:id="jobExpCol" text="Experience" prefWidth="100" />
+                                <TableColumn fx:id="jobDeadlineCol" text="Deadline" prefWidth="120" />
+                            </columns>
+                        </TableView>
+                    </VBox>
+                </Tab>
+
+                <!-- Applications Tab -->
+                <Tab text="Applications">
+                    <VBox spacing="15" style="-fx-padding: 20;">
+                        <HBox spacing="15" alignment="CENTER_LEFT">
+                            <Label text="Job Applications" styleClass="header-label" />
+                            <Region HBox.hgrow="ALWAYS" />
+                            <Label text="Update Status:" styleClass="field-label" />
+                            <Button text="Accept" onAction="#handleAcceptApp" styleClass="button, button-success" style="-fx-padding: 6 15;" />
+                            <Button text="Reject" onAction="#handleRejectApp" styleClass="button, button-danger" style="-fx-padding: 6 15;" />
+                            <Button text="Shortlist" onAction="#handleShortlistApp" styleClass="button, button-primary" style="-fx-padding: 6 15;" />
+                            <Button text="View Resume" onAction="#handleViewAppResume" styleClass="button, button-secondary" style="-fx-padding: 6 15;" />
+                        </HBox>
+                        <TableView fx:id="applicationsTable" VBox.vgrow="ALWAYS">
+                            <columns>
+                                <TableColumn fx:id="appIdCol" text="App ID" prefWidth="80" />
+                                <TableColumn fx:id="appJobCol" text="Job Title" prefWidth="180" />
+                                <TableColumn fx:id="appCompanyCol" text="Company" prefWidth="130" />
+                                <TableColumn fx:id="appSeekerCol" text="Applicant" prefWidth="160" />
+                                <TableColumn fx:id="appEmailCol" text="Email" prefWidth="180" />
+                                <TableColumn fx:id="appDateCol" text="Applied Date" prefWidth="120" />
+                                <TableColumn fx:id="appStatusCol" text="Status" prefWidth="120" />
+                            </columns>
+                        </TableView>
+                    </VBox>
+                </Tab>
+
+                <!-- Reports Tab -->
+                <Tab text="Reports &amp; Statistics">
+                    <ScrollPane fitToWidth="true" style="-fx-padding: 20;">
+                        <VBox spacing="20">
+                            <HBox spacing="10" alignment="CENTER_LEFT">
+                                <Label text="System Metrics Overview" styleClass="header-label" style="-fx-font-size: 18px;" />
+                                <Region HBox.hgrow="ALWAYS" />
+                                <Button text="Refresh Metrics" onAction="#handleRefreshStats" styleClass="button, button-primary" />
+                            </HBox>
+                            
+                            <!-- Metrics Cards Grid -->
+                            <HBox spacing="20">
+                                <VBox styleClass="stat-card-indigo" prefWidth="280">
+                                    <Label text="TOTAL USERS" styleClass="stat-title" />
+                                    <Label fx:id="totalUsersLabel" text="0" styleClass="stat-value" />
+                                </VBox>
+                                <VBox styleClass="stat-card-indigo" style="-fx-background-color: linear-gradient(to right, #6366f1, #8b5cf6);" prefWidth="280">
+                                    <Label text="TOTAL JOBS" styleClass="stat-title" />
+                                    <Label fx:id="totalJobsLabel" text="0" styleClass="stat-value" />
+                                </VBox>
+                                <VBox styleClass="stat-card-indigo" style="-fx-background-color: linear-gradient(to right, #3b82f6, #60a5fa);" prefWidth="280">
+                                    <Label text="TOTAL APPLICATIONS" styleClass="stat-title" />
+                                    <Label fx:id="totalAppsLabel" text="0" styleClass="stat-value" />
+                                </VBox>
+                            </HBox>
+
+                            <HBox spacing="20">
+                                <VBox styleClass="stat-card-green" prefWidth="425">
+                                    <Label text="ACCEPTED APPLICATIONS" styleClass="stat-title" />
+                                    <Label fx:id="acceptedAppsLabel" text="0" styleClass="stat-value" />
+                                </VBox>
+                                <VBox styleClass="stat-card-red" prefWidth="425">
+                                    <Label text="REJECTED APPLICATIONS" styleClass="stat-title" />
+                                    <Label fx:id="rejectedAppsLabel" text="0" styleClass="stat-value" />
+                                </VBox>
+                            </HBox>
+                        </VBox>
+                    </ScrollPane>
+                </Tab>
+            </tabs>
+        </TabPane>
+    </center>
+</BorderPane>

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import java.net.URL?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.jobportal.controller.RegisterController"
+      alignment="CENTER" spacing="20"
+      prefWidth="420" prefHeight="580"
+      styleClass="card"
+      style="-fx-padding: 40; -fx-background-color: white; -fx-alignment: center;">
+
+    <stylesheets>
+        <URL value="@style.css" />
+    </stylesheets>
+
+    <Label text="Job Portal" styleClass="title-label" />
+    <Label text="Create a new account" styleClass="subtitle-label" />
+
+    <VBox spacing="6" alignment="CENTER_LEFT" fillWidth="true">
+        <Label text="Full Name" styleClass="field-label" />
+        <TextField fx:id="nameField" promptText="Enter your name" prefWidth="280" />
+    </VBox>
+
+    <VBox spacing="6" alignment="CENTER_LEFT" fillWidth="true">
+        <Label text="Email Address" styleClass="field-label" />
+        <TextField fx:id="emailField" promptText="Enter your email" prefWidth="280" />
+    </VBox>
+
+    <VBox spacing="6" alignment="CENTER_LEFT" fillWidth="true">
+        <Label text="Password" styleClass="field-label" />
+        <PasswordField fx:id="passwordField" promptText="Choose a password" prefWidth="280" />
+    </VBox>
+
+    <VBox spacing="6" alignment="CENTER_LEFT" fillWidth="true">
+        <Label text="Phone Number" styleClass="field-label" />
+        <TextField fx:id="phoneField" promptText="Enter your phone number" prefWidth="280" />
+    </VBox>
+
+    <Button fx:id="registerButton"
+            text="Register"
+            onAction="#handleRegister"
+            prefWidth="280"
+            styleClass="button, button-primary" />
+
+    <Hyperlink fx:id="loginLink"
+               text="Already have an account? Sign In"
+               onAction="#handleLoginLink"
+               styleClass="subtitle-label" />
+</VBox>
